@@ -30,7 +30,7 @@ PODDAR = [
     ("Läsarpodden",       "https://rss.libsyn.com/shows/97289/destinations/503375.xml"),
     ("Dagen dokumentär",  "https://rss.libsyn.com/shows/304781/destinations/2435030.xml"),
 ]
-TEXTLANGD = 300  # tecken av beskrivningen som tas med
+TEXTLANGD = 1000  # tecken av beskrivningen som tas med
 IT = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 
 
