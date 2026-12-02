@@ -4,7 +4,7 @@
 name: Bygg poddflöde
 on:
   schedule:
-    - cron: "*/15 * * * *"   # var 15:e minut (GitHub kan försena körningar några minuter)
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch: {}       # gör att flödet också kan byggas om manuellt
 permissions:
   contents: read
