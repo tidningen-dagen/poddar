@@ -26,7 +26,7 @@ jobs:
       - name: Hämta förra versionen (används om ett flöde är nere)
         run: mkdir -p public && curl -fsSL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/poddar.json" -o public/poddar.json || true
       - run: python3 bygg_flode.py --ut public/poddar.json
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: public
       - uses: actions/deploy-pages@v5
