@@ -1,0 +1,32 @@
+# Exempel för GitHub Actions. Lägg filen som .github/workflows/poddar.yml i ett repo
+# som innehåller bygg_flode.py, och slå på GitHub Pages (Settings → Pages → Source: GitHub Actions).
+# Då publiceras poddar.json på https://<konto>.github.io/<repo>/poddar.json
+name: Bygg poddflöde
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # var 15:e minut (GitHub kan försena körningar några minuter)
+  workflow_dispatch: {}       # gör att flödet också kan byggas om manuellt
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hämta förra versionen (används om ett flöde är nere)
+        run: mkdir -p public && curl -fsSL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/poddar.json" -o public/poddar.json || true
+      - run: python3 bygg_flode.py --ut public/poddar.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
