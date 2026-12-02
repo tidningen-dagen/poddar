@@ -30,7 +30,7 @@ PODDAR = [
     ("Läsarpodden",       "https://rss.libsyn.com/shows/97289/destinations/503375.xml"),
     ("Dagen dokumentär",  "https://rss.libsyn.com/shows/304781/destinations/2435030.xml"),
 ]
-TEXTLANGD = 1000  # tecken av beskrivningen som tas med
+TEXTLANGD = 1000  # max antal tecken av beskrivningen (kapas vid helt ord)
 IT = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 
 
@@ -48,7 +48,9 @@ def sekunder(varde):
 def ren_text(html_text):
     text = re.sub(r"<[^>]+>", " ", html_text or "")
     text = re.sub(r"\s+", " ", html.unescape(text)).strip()
-    return text[:TEXTLANGD]
+    if len(text) > TEXTLANGD:
+        text = text[:TEXTLANGD].rsplit(" ", 1)[0] + " …"
+    return text
 
 
 def las_flode(namn, xml_bytes):
