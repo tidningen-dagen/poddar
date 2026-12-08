@@ -3,7 +3,9 @@
 # Då publiceras poddar.json på https://<konto>.github.io/<repo>/poddar.json
 name: Bygg poddflöde
 on:
-   schedule:
+  schedule:
+    # Var 15:e minut mellan 04.30 och 20.00 svensk tid (inte på hel- och kvartstimme då GitHub är mest belastat).
+    # timezone gör att tiderna följer svensk tid, även vid sommartid.
     - cron: "37,52 4 * * *"            # 04.37 och 04.52
       timezone: "Europe/Stockholm"
     - cron: "7,22,37,52 5-19 * * *"    # 05.07–19.52
