@@ -3,8 +3,11 @@
 # Då publiceras poddar.json på https://<konto>.github.io/<repo>/poddar.json
 name: Bygg poddflöde
 on:
-  schedule:
-    - cron: "7,22,37,52 * * * *"
+   schedule:
+    - cron: "37,52 4 * * *"            # 04.37 och 04.52
+      timezone: "Europe/Stockholm"
+    - cron: "7,22,37,52 5-19 * * *"    # 05.07–19.52
+      timezone: "Europe/Stockholm"
   workflow_dispatch: {}       # gör att flödet också kan byggas om manuellt
 permissions:
   contents: read
